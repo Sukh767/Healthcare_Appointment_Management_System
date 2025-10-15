@@ -1,0 +1,466 @@
+.doctor-availability-container {
+  background: var(--hc-white);
+  border-radius: 12px;
+  padding: 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.availability-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.availability-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--hc-text);
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.refresh-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 6px;
+  color: var(--hc-gray-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.refresh-btn:hover {
+  background: var(--hc-gray-light);
+  color: var(--hc-primary);
+}
+
+.view-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.view-toggle {
+  display: flex;
+  background: var(--hc-gray-light);
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.toggle-btn {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+  background: var(--hc-primary);
+  color: var(--hc-white);
+}
+
+.slot-view-toggle {
+  display: flex;
+  background: var(--hc-gray-light);
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.view-mode-btn {
+  padding: 0.4rem;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--hc-gray-text);
+  transition: all 0.2s ease;
+}
+
+.view-mode-btn.active {
+  background: var(--hc-primary);
+  color: var(--hc-white);
+}
+
+.availability-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--hc-gray-light);
+  border-radius: 8px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hc-text);
+}
+
+.control-input,
+.time-control {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--hc-border-color);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  background: var(--hc-white);
+}
+
+.time-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.time-separator {
+  font-size: 0.8rem;
+  color: var(--hc-gray-text);
+}
+
+.generate-btn,
+.break-btn {
+  padding: 0.5rem 0.75rem;
+  background: var(--hc-primary);
+  color: var(--hc-white);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.generate-btn:hover:not(:disabled),
+.break-btn:hover:not(:disabled) {
+  background: var(--hc-secondary);
+}
+
+.generate-btn:disabled,
+.break-btn:disabled {
+  background: var(--hc-gray-text);
+  cursor: not-allowed;
+}
+
+.availability-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hc-border-color);
+}
+
+.day-date {
+  margin: 0;
+  color: var(--hc-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.clear-day-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--hc-alert);
+  color: var(--hc-white);
+  border: none;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.slots-container {
+  flex: 1;
+}
+
+/* Compact Slots View */
+.compact-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.time-period {
+  background: var(--hc-white);
+  border: 1px solid var(--hc-border-color);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.period-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hc-text);
+}
+
+.slot-count {
+  font-size: 0.75rem;
+  color: var(--hc-gray-text);
+  font-weight: normal;
+}
+
+.period-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.compact-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.compact-slot.status-available {
+  background: var(--hc-success-light);
+  color: var(--hc-success);
+  border: 1px solid var(--hc-success);
+}
+
+.compact-slot.status-booked {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+.compact-slot.status-unavailable {
+  background: var(--hc-gray-light);
+  color: var(--hc-gray-text);
+  border: 1px solid var(--hc-border-color);
+}
+
+.slot-time {
+  font-weight: 600;
+}
+
+.slot-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.1rem;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.slot-toggle:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Grid Slots View */
+.grid-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.5rem;
+}
+
+.grid-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.grid-slot.status-available {
+  background: var(--hc-success-light);
+  color: var(--hc-success);
+  border: 1px solid var(--hc-success);
+}
+
+.grid-slot.status-booked {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+.grid-slot.status-unavailable {
+  background: var(--hc-gray-light);
+  color: var(--hc-gray-text);
+  border: 1px solid var(--hc-border-color);
+}
+
+.status-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-left: auto;
+}
+
+/* All Availability View */
+.all-availability-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--hc-text);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.availability-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.availability-day-card {
+  background: var(--hc-white);
+  border: 1px solid var(--hc-border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.day-header-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--hc-gray-light);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.day-header-compact:hover {
+  background: var(--hc-primary-light);
+}
+
+.day-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.day-date-compact {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hc-text);
+}
+
+.total-slots {
+  font-size: 0.75rem;
+  color: var(--hc-gray-text);
+}
+
+.expand-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--hc-gray-text);
+  padding: 0.25rem;
+}
+
+.day-slots-compact {
+  padding: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-top: 1px solid var(--hc-border-color);
+}
+
+/* Common States */
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  color: var(--hc-gray-text);
+}
+
+.empty-state p {
+  margin: 0.5rem 0 0.25rem 0;
+  font-weight: 500;
+}
+
+.empty-state span {
+  font-size: 0.8rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .doctor-availability-container {
+    padding: 1rem;
+  }
+  
+  .availability-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .view-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .availability-controls {
+    grid-template-columns: 1fr;
+  }
+  
+  .time-controls {
+    flex-wrap: wrap;
+  }
+  
+  .grid-slots {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .period-slots,
+  .day-slots-compact {
+    gap: 0.3rem;
+  }
+  
+  .compact-slot {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.7rem;
+  }
+}

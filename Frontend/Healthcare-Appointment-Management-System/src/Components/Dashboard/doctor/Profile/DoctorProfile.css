@@ -1,0 +1,290 @@
+/* Doctor Profile Card Enhanced Styles */
+.profile-card {
+  background: var(--hc-white);
+  border-radius: 2rem;
+  /* box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); */
+  overflow: hidden;
+  max-width: 100%;
+  margin: 0 auto;
+  /* border: 1px solid var(--hc-border-color); */
+}
+
+.profile-card__content {
+  padding: 2rem;
+}
+
+.profile-card__header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--hc-gray-light);
+}
+
+.profile-card__name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--hc-text);
+  font-family: var(--font-primary);
+}
+
+.profile-card__email {
+  color: var(--hc-gray-text);
+  margin: 0;
+  font-size: 1rem;
+  font-family: var(--font-subtitle);
+}
+
+.profile-card__details {
+  margin-bottom: 2rem;
+}
+
+.profile-card__detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hc-border-color);
+  transition: background-color 0.2s;
+}
+
+.profile-card__detail:hover {
+  background-color: var(--hc-gray-light);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0 -1rem;
+}
+
+.profile-card__detail:last-child {
+  border-bottom: none;
+}
+
+.profile-card__detail-label {
+  font-weight: 600;
+  color: var(--hc-text);
+  font-size: 0.95rem;
+  font-family: var(--font-primary);
+}
+
+.profile-card__detail-value {
+  color: var(--hc-gray-text);
+  font-weight: 500;
+  font-family: var(--font-subtitle);
+}
+
+.profile-card__rating {
+  color: var(--hc-orange);
+  font-weight: 600;
+}
+
+.profile-card__actions {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.profile-card__update-button {
+  background: var(--hc-primary);
+  color: var(--hc-white);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: var(--font-primary);
+  text-transform: none;
+}
+
+.profile-card__update-button:hover {
+  background: var(--hc-secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 124, 111, 0.3);
+}
+
+.profile-card__update-button:disabled {
+  background: var(--hc-gray-text);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.profile-card__password-button {
+  background: var(--hc-white);
+  color: var(--hc-primary);
+  border: 2px solid var(--hc-primary);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: var(--font-primary);
+  text-transform: none;
+}
+
+.profile-card__password-button:hover {
+  background: var(--hc-primary);
+  color: var(--hc-white);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 124, 111, 0.3);
+}
+
+/* Form Styles */
+.profile-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profile-card__form-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--hc-text);
+  margin: 0 0 1rem 0;
+  text-align: center;
+  font-family: var(--font-primary);
+  border-bottom: 2px solid var(--hc-primary);
+  padding-bottom: 0.5rem;
+}
+
+.profile-card__form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profile-card__form-label {
+  font-weight: 600;
+  color: var(--hc-text);
+  font-size: 0.95rem;
+  font-family: var(--font-primary);
+}
+
+.profile-card__form-input {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--hc-border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--font-subtitle);
+  transition: all 0.3s ease;
+  background: var(--hc-white);
+}
+
+.profile-card__form-input:focus {
+  outline: none;
+  border-color: var(--hc-primary);
+  box-shadow: 0 0 0 3px rgba(17, 124, 111, 0.1);
+  background: var(--hc-white);
+}
+
+.profile-card__form-input:invalid {
+  border-color: var(--hc-alert);
+}
+
+.profile-card__form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.profile-card__cancel-button {
+  background: var(--hc-white);
+  color: var(--hc-alert);
+  border: 2px solid var(--hc-alert);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: var(--font-primary);
+  flex: 1;
+}
+
+.profile-card__cancel-button:hover {
+  background: var(--hc-alert);
+  color: var(--hc-white);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* Loading State */
+.profile-card__loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  color: var(--hc-gray-text);
+}
+
+/* Success Message Styles */
+.error-message.success {
+  background: var(--hc-success-light);
+  border-color: var(--hc-success);
+  color: var(--hc-success);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-card__content {
+    padding: 1.5rem;
+  }
+  
+  .profile-card__name {
+    font-size: 1.5rem;
+  }
+  
+  .profile-card__form-actions {
+    flex-direction: column;
+  }
+  
+  .profile-card__update-button,
+  .profile-card__password-button,
+  .profile-card__cancel-button {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+  }
+  
+  .profile-card__detail {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .profile-card__detail:hover {
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-card__content {
+    padding: 1rem;
+  }
+  
+  .profile-card__name {
+    font-size: 1.25rem;
+  }
+  
+  .profile-card__form-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* Animation for smooth transitions */
+.profile-card__form,
+.profile-card__details {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

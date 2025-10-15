@@ -1,0 +1,627 @@
+/* AddNewRecord.module.css - Enhanced Version */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  box-sizing: border-box;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalContent {
+  background: var(--hc-white);
+  padding: 1.5rem;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--hc-border-color);
+  animation: modalSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hc-border-color);
+}
+
+.titleSection {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.titleIcon {
+  color: var(--hc-primary);
+  flex-shrink: 0;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--hc-text);
+  line-height: 1.3;
+}
+
+.closeButton {
+  background: var(--hc-gray-light);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--hc-gray-text);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.closeButton:hover {
+  background: var(--hc-alert);
+  color: var(--hc-white);
+  transform: rotate(90deg);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.formSection {
+  background: var(--hc-white);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--hc-border-color);
+  transition: all 0.2s ease;
+}
+
+.formSection:focus-within {
+  border-color: var(--hc-primary);
+  box-shadow: 0 0 0 3px rgba(17, 124, 111, 0.1);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--hc-text);
+}
+
+/* Symptoms Section Styles */
+.selectedSymptoms {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: var(--hc-gray-light);
+  border-radius: 8px;
+  border: 1px solid var(--hc-border-color);
+}
+
+.selectedSymptomsTitle {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hc-text);
+}
+
+.symptomsTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.symptomTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--hc-primary);
+  color: var(--hc-white);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  animation: tagSlideIn 0.2s ease-out;
+}
+
+@keyframes tagSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.removeTagButton {
+  background: none;
+  border: none;
+  color: var(--hc-white);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.removeTagButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.symptomsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--hc-border-color);
+  border-radius: 8px;
+}
+
+.symptomCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.symptomCheckbox:hover {
+  background: var(--hc-gray-light);
+}
+
+.checkboxInput {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.checkboxLabel {
+  font-weight: 500;
+  color: var(--hc-text);
+}
+
+.customSymptomSection {
+  margin-bottom: 1.25rem;
+}
+
+.customInputGroup {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.addButton {
+  background: var(--hc-primary);
+  color: var(--hc-white);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.addButton:hover:not(:disabled) {
+  background: var(--hc-secondary);
+  transform: scale(1.05);
+}
+
+.addButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Prescription Styles */
+.prescriptionCard {
+  background: var(--hc-gray-light);
+  padding: 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--hc-border-color);
+  margin-bottom: 1rem;
+  transition: all 0.2s ease;
+}
+
+.prescriptionCard:hover {
+  border-color: var(--hc-primary);
+}
+
+.prescriptionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.prescriptionTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hc-text);
+}
+
+.removePrescriptionButton {
+  background: var(--hc-alert);
+  color: var(--hc-white);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.removePrescriptionButton:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+.prescriptionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.addPrescriptionButton {
+  background: transparent;
+  color: var(--hc-primary);
+  border: 2px dashed var(--hc-primary);
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.addPrescriptionButton:hover {
+  background: var(--hc-primary);
+  color: var(--hc-white);
+  border-style: solid;
+}
+
+/* Form Elements */
+.textarea,
+.input,
+.select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--hc-border-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  background: var(--hc-white);
+  color: var(--hc-text);
+}
+
+.textarea:focus,
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--hc-primary);
+  box-shadow: 0 0 0 3px rgba(17, 124, 111, 0.1);
+}
+
+.textarea {
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+.input,
+.select {
+  height: 42px;
+}
+
+.select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23117c6f'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px;
+  padding-right: 2.5rem;
+}
+
+.vitalsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inputLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--hc-text);
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.inputWithUnit {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputWithUnit .input {
+  padding-right: 2.5rem;
+}
+
+.unit {
+  position: absolute;
+  right: 0.75rem;
+  color: var(--hc-gray-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hc-border-color);
+}
+
+.submitButton,
+.cancelButton {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.submitButton {
+  background: var(--hc-primary);
+  color: var(--hc-white);
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--hc-secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 124, 111, 0.4);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.cancelButton {
+  background: var(--hc-gray-light);
+  color: var(--hc-text);
+  border: 1.5px solid var(--hc-border-color);
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: var(--hc-alert);
+  color: var(--hc-white);
+  border-color: var(--hc-alert);
+}
+
+/* Loading States */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Scrollbar Styling */
+.modalContent::-webkit-scrollbar,
+.symptomsGrid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modalContent::-webkit-scrollbar-track,
+.symptomsGrid::-webkit-scrollbar-track {
+  background: var(--hc-gray-light);
+  border-radius: 3px;
+}
+
+.modalContent::-webkit-scrollbar-thumb,
+.symptomsGrid::-webkit-scrollbar-thumb {
+  background: var(--hc-gray-text);
+  border-radius: 3px;
+}
+
+.modalContent::-webkit-scrollbar-thumb:hover,
+.symptomsGrid::-webkit-scrollbar-thumb:hover {
+  background: var(--hc-text);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modalContent {
+    padding: 1.25rem;
+    max-height: 95vh;
+  }
+  
+  .modalHeader {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  
+  .titleSection {
+    justify-content: center;
+    text-align: center;
+  }
+  
+  .closeButton {
+    align-self: flex-end;
+    margin-left: 0;
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+  
+  .vitalsGrid,
+  .prescriptionGrid,
+  .symptomsGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .buttonGroup {
+    flex-direction: column-reverse;
+  }
+  
+  .submitButton,
+  .cancelButton {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .formSection {
+    padding: 1rem;
+  }
+  
+  .symptomsGrid {
+    max-height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalOverlay {
+    padding: 0.5rem;
+  }
+  
+  .modalContent {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+  
+  .modalTitle {
+    font-size: 1.2rem;
+  }
+  
+  .sectionTitle {
+    font-size: 0.95rem;
+  }
+  
+  .textarea,
+  .input,
+  .select {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  .submitButton,
+  .cancelButton {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Focus states for accessibility */
+.textarea:focus-visible,
+.input:focus-visible,
+.select:focus-visible,
+.submitButton:focus-visible,
+.cancelButton:focus-visible,
+.closeButton:focus-visible,
+.addButton:focus-visible,
+.removePrescriptionButton:focus-visible,
+.addPrescriptionButton:focus-visible {
+  outline: 2px solid var(--hc-primary);
+  outline-offset: 2px;
+}
